@@ -50,10 +50,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu }
-          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl }
-          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
-          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: avrea-ubuntu-latest-2-vcpu, target: x86_64-unknown-linux-gnu }
+          - { os: avrea-ubuntu-latest-2-vcpu, target: x86_64-unknown-linux-musl }
+          - { os: avrea-ubuntu-24.04-arm-2-vcpu, target: aarch64-unknown-linux-gnu }
+          - { os: avrea-macos-latest-8-vcpu, target: aarch64-apple-darwin }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0  # master, 2026-09-03
@@ -69,7 +69,7 @@ jobs:
 
   publish-check:
     name: cargo publish --dry-run
-    runs-on: ubuntu-latest
+    runs-on: avrea-ubuntu-latest-2-vcpu
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0  # master, 2026-09-03
@@ -82,7 +82,7 @@ jobs:
     # A separate job, deliberately: a Codecov outage must never
     # block the test/build gates above. This job's own failure is soft (see
     # fail_ci_if_error below) for the same reason.
-    runs-on: ubuntu-latest
+    runs-on: avrea-ubuntu-latest-2-vcpu
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0  # master, 2026-09-03
